@@ -1,6 +1,13 @@
 @cyrp.api_HostAddress = http://localhost:5175
 
-GET {{cyrp.api_HostAddress}}/weatherforecast/
-Accept: application/json
+POST {{cyrp.api_HostAddress}}/files/uploadfile
+Content-Type: multipart/form-data; boundary=boundary
+
+--boundary
+Content-Disposition: form-data; name="files"; filename="meeting.mp3"
+Content-Type: audio/mpeg
+
+< ./meeting.mp3
+--boundary--
 
 ###
