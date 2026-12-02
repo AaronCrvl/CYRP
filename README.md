@@ -17,6 +17,8 @@ CYRP is an AI-powered meeting assistant designed to turn meeting recordings and 
 
 ## Project structure
 
+- `cyrp.core/` — Schemas, models, limits and interfaces. No external dependencies.
+- `cyrp.infrastructure/` — OpenAI integration.
 - `cyrp.api/` — ASP.NET Core API.
 - `cyrp.ui/` — React frontend.
 - `docs/` — Project documentation and design materials.
