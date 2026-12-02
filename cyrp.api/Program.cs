@@ -1,3 +1,6 @@
+using Cyrp.Core.Interfaces;
+using Cyrp.Infrastructure.OpenAI;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
@@ -5,7 +8,7 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 builder.Services.AddControllers();
-builder.Services.AddHttpClient<OpenAISrvc.OpenAIService>();
+builder.Services.AddHttpClient<IAudioAnalysisService, OpenAIService>();
 
 var app = builder.Build();
 
