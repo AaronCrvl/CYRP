@@ -2,13 +2,15 @@ using Cyrp.Core.Interfaces;
 using Cyrp.Infrastructure.OpenAI;
 
 var builder = WebApplication.CreateBuilder(args);
-
-// Add services to the container.
-// Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 builder.Services.AddControllers();
-builder.Services.AddHttpClient<IAudioAnalysisService, OpenAIService>();
+
+// Usado apenas em classes que utilizam HttpClients
+//builder.Services.AddHttpClient<IAudioAnalysisService, OpenAIService>(); 
+
+// A classe passa a usar IChatClient sendo agora Scoped
+builder.Services.AddScoped<IAudioAnalysisService, OpenAIService>();
 
 var app = builder.Build();
 

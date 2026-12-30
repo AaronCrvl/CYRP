@@ -1,6 +1,6 @@
 namespace Cyrp.Core.Schemas
 {
-  public static class AudioAnalysisSchema
+  public sealed class AudioAnalysisSchema
   {
     public const string Json = """
     {
